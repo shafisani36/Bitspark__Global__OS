@@ -67,6 +67,7 @@ ln -sfn /etc/nginx/sites-available/bitspark /etc/nginx/sites-enabled/bitspark
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
 systemctl enable --now nginx "php${PHP_VER}-fpm"
+systemctl reload nginx
 
 echo "==> Installing Supervisor worker configuration..."
 systemctl enable --now supervisor

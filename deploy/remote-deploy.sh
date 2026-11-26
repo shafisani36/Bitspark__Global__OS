@@ -31,8 +31,7 @@ composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
 echo "==> Ensuring storage symlink and permissions..."
 php artisan storage:link || true
-chgrp -R www-data "$RELEASE_DIR/bootstrap/cache"
-chmod -R ug+rwx "$RELEASE_DIR/bootstrap/cache"
+chmod -R 775 "$RELEASE_DIR/bootstrap/cache"
 
 echo "==> Running database migrations..."
 php artisan migrate --force
